@@ -71,6 +71,16 @@ label{display:block;margin-bottom:6px;color:var(--mute);font-size:15px}
  </div>
 </div>
 
+<div class="sec"><h2>Twitch stats</h2><p class="h">The Top chatters, Bits leaders and Top gifters boxes. Order sorts itself, biggest first. Up to 5 each.</p>
+ <div class="row" style="margin-bottom:14px"><div style="flex:0 0 auto"><input type="checkbox" id="auto" aria-label="Auto top chatters"></div><label for="auto" style="margin:0;color:#fff;flex:1 1 200px">Top chatters update by themselves from StreamElements (all time)</label></div>
+ <label for="hide">Hide these names (bots), separated by commas</label><input id="hide" placeholder="streamelements, nightbot" autocapitalize="none" style="margin-bottom:18px">
+ <p class="h" style="margin:0 0 14px">The list below is the backup, shown if StreamElements can't be reached or auto is off.</p>
+ <label for="chTot">Total chatters (shown under Top chatters)</label><input id="chTot" inputmode="numeric" placeholder="0">
+ <h3 style="margin:24px 0 10px">Top chatters · messages sent</h3><div id="sChat"></div>
+ <h3 style="margin:24px 0 10px">Bits leaders · bits, last 30 days</h3><div id="sBits"></div>
+ <h3 style="margin:24px 0 10px">Top gifters · subs gifted</h3><div id="sGift"></div>
+</div>
+
 <div class="sec"><h2>Screen decorations</h2><p class="h">Emoji or pictures that sit on the home screen. Up to 20.</p>
  <div id="decs"></div>
  <div class="row"><button id="addEmoji">+ Add emoji</button><button id="addImg" class="ghost">+ Add picture</button><input id="decFile" type="file" accept="image/*" class="hide"></div>
@@ -96,12 +106,24 @@ label{display:block;margin-bottom:6px;color:var(--mute);font-size:15px}
 var API=window.DONNIE_API,$=function(i){return document.getElementById(i)},tok=sessionStorage.getItem('tk'),C={},dirty=false;
 function mark(d){dirty=d;$('bar').className=d?'dirty':'';$('st').textContent=d?'Unpublished changes':'All saved'}
 function api(path,opt){opt=opt||{};opt.headers=Object.assign({'content-type':'application/json'},tok?{authorization:'Bearer '+tok}:{},opt.headers);
- return fetch(API+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j.error||'Error');e.status=r.status;throw e}return j})})}
+ return fetch(API+path,opt).then(function(r){return r.json().catch(function(){throw new Error('server error '+r.status)}).then(function(j){if(!r.ok){var e=new Error(j.error||'Error');e.status=r.status;throw e}return j})})}
 function show(){$('login').classList.add('hide');$('app').classList.remove('hide');$('bar').classList.remove('hide');$('who').classList.remove('hide')}
 function load(){return api('/config').then(function(c){C=c||{};C.banner=C.banner||{on:false,text:'',color:'#c8102e'};C.decorations=C.decorations||[];C.friends=C.friends||[];C.logos=C.logos||{};
  $('bOn').checked=!!C.banner.on;$('bText').value=C.banner.text||'';$('bCol').value=C.banner.color||'#c8102e';
  $('twF').value=C.twitchFollowers!=null?C.twitchFollowers:'';$('tkF').value=C.tiktokFollowers!=null?C.tiktokFollowers:'';
- drawDecs();drawChips();drawLogos();mark(false)})}
+ var D={chattersTotal:91,chatters:[['goonsuptown',1425],['chrismtgk',1323],['donnieboi4',1319]],bits:[['donnieboi4',600],['zim123058',400],['deathbyky5',80]],gifters:[['donnieboi4',2]]};
+ if(!C.stats){C.stats={chattersTotal:D.chattersTotal};['chatters','bits','gifters'].forEach(function(k){C.stats[k]=D[k].map(function(r){return{name:r[0],n:r[1]}})})}
+ if(C.stats.autoChatters===undefined)C.stats.autoChatters=true;if(!C.stats.hide)C.stats.hide=['streamelements','pokemoncommunitygame','nightbot','moobot','fossabot'];$('auto').checked=!!C.stats.autoChatters;$('hide').value=C.stats.hide.join(', ');
+ $('chTot').value=C.stats.chattersTotal!=null?C.stats.chattersTotal:'';
+ drawStats();drawDecs();drawChips();drawLogos();mark(false)})}
+function listEd(id,key){var box=$(id),L=C.stats[key];box.textContent='';
+ L.forEach(function(r,i){var w=document.createElement('div');w.className='row';w.style.marginBottom='10px';
+  var a=document.createElement('input');a.value=r.name;a.maxLength=30;a.placeholder='username';a.autocapitalize='none';a.oninput=function(){r.name=a.value;mark(true)};
+  var b=document.createElement('input');b.value=r.n;b.inputMode='numeric';b.placeholder='0';b.style.flex='0 1 130px';b.oninput=function(){r.n=+String(b.value).replace(/[^0-9]/g,'')||0;mark(true)};
+  var x=document.createElement('button');x.className='ghost';x.textContent='Remove';x.onclick=function(){L.splice(i,1);listEd(id,key);mark(true)};
+  [a,b,x].forEach(function(e){w.appendChild(e)});box.appendChild(w)});
+ if(L.length<5){var ad=document.createElement('button');ad.className='ghost';ad.textContent='+ Add person';ad.onclick=function(){L.push({name:'',n:0});listEd(id,key);mark(true)};box.appendChild(ad)}}
+function drawStats(){listEd('sChat','chatters');listEd('sBits','bits');listEd('sGift','gifters')}
 function resize(file,max,cb){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/png'))};i.src=r.result};r.readAsDataURL(file)}
 function sel(opts,val,cb){var s=document.createElement('select');opts.forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];if(o[0]===val)e.selected=true;s.appendChild(e)});s.onchange=function(){cb(s.value)};return s}
 function field(lbl,el){var d=document.createElement('div'),l=document.createElement('label');l.textContent=lbl;d.appendChild(l);d.appendChild(el);return d}
@@ -128,14 +150,14 @@ $('addImg').onclick=function(){$('decFile').click()};
 $('decFile').onchange=function(){var f=this.files[0];this.value='';if(f)resize(f,256,function(u){C.decorations.push({type:'image',value:u,pos:'top-left',size:70,anim:'bob'});drawDecs();mark(true)})};
 function addF(){var u=$('fIn').value.replace(/^@/,'').trim().toLowerCase();if(!/^[a-z0-9_]{3,25}$/.test(u)){$('fIn').style.borderColor='#e10a2d';return}$('fIn').style.borderColor='';if(C.friends.indexOf(u)<0)C.friends.push(u);$('fIn').value='';drawChips();mark(true)}
 $('fAdd').onclick=addF;$('fIn').onkeydown=function(e){if(e.key==='Enter')addF()};
-['bOn','bText','bCol','twF','tkF'].forEach(function(i){$(i).oninput=$(i).onchange=function(){mark(true)}});
+['bOn','bText','bCol','twF','tkF','chTot','auto','hide'].forEach(function(i){$(i).oninput=$(i).onchange=function(){mark(true)}});
 $('pub').onclick=function(){var b=$('pub');b.disabled=true;$('st').textContent='Publishing…';
  var n=function(v){v=String(v).replace(/[^0-9]/g,'');return v===''?null:+v};
- C.banner={on:$('bOn').checked,text:$('bText').value,color:$('bCol').value};C.twitchFollowers=n($('twF').value);C.tiktokFollowers=n($('tkF').value);
+ C.banner={on:$('bOn').checked,text:$('bText').value,color:$('bCol').value};C.twitchFollowers=n($('twF').value);C.stats.chattersTotal=n($('chTot').value);C.stats.autoChatters=$('auto').checked;C.stats.hide=$('hide').value.split(',').map(function(x){return x.trim().toLowerCase()}).filter(Boolean);C.tiktokFollowers=n($('tkF').value);
  api('/config',{method:'PUT',body:JSON.stringify(C)}).then(function(o){C=o;mark(false);$('st').textContent='Published! Live in about 30 seconds.'}).catch(function(e){$('st').textContent=e.status===401?'Session ended. Log in again.':'Failed: '+e.message;if(e.status===401)out()}).then(function(){b.disabled=false})};
 function out(){sessionStorage.removeItem('tk');location.reload()}$('out').onclick=out;
 window.onbeforeunload=function(){return dirty?'Unpublished changes':undefined};
-function login(){$('err').textContent='';tok=null;api('/login',{method:'POST',body:JSON.stringify({password:$('pw').value})}).then(function(r){tok=r.token;sessionStorage.setItem('tk',tok);$('who').textContent='Logged in: '+r.who;show();return load()}).catch(function(e){$('err').textContent=e.status===401?'Wrong password.':'Cannot reach the server. Check js/api.js.'})}
+function login(){$('err').textContent='';tok=null;api('/login',{method:'POST',body:JSON.stringify({password:$('pw').value})}).then(function(r){tok=r.token;sessionStorage.setItem('tk',tok);$('who').textContent='Logged in: '+r.who;show();return load()}).catch(function(e){$('err').textContent=e.status===401?'Wrong password.':'Problem: '+e.message+'. Trying: '+API})}
 $('go').onclick=login;$('pw').onkeydown=function(e){if(e.key==='Enter')login()};
 if(!API||/YOUR-SUBDOMAIN/.test(API))$('err').textContent='Setup needed: paste your worker URL into js/api.js.';
 else if(tok){show();load().then(function(){$('who').textContent='Logged in'}).catch(function(){out()})}
