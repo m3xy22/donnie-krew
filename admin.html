@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Krew HQ · Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e10a2d;--ink:#fff;--bg:#050505;--card:#121212;--line:#333;--mute:#a9a9a9;--hz:repeating-linear-gradient(-45deg,#e10a2d 0 14px,#000 14px 28px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.4 'Barlow Condensed',system-ui,sans-serif;letter-spacing:.04em;padding-bottom:110px}
+h1,h2,h3{font-family:'Saira Stencil One',Impact,sans-serif;font-weight:400;margin:0;line-height:1}
+.hz{height:22px;background:var(--hz)}
+.top{padding:34px 20px 26px;text-align:center;background:radial-gradient(ellipse at top,#4a0711,transparent 70%)}
+.top h1{font-size:clamp(44px,13vw,110px);text-shadow:5px 5px 0 var(--red);transform:rotate(-1.5deg)}
+.top p{margin:16px 0 0;color:var(--mute);font-size:18px}
+.who{display:inline-block;margin-top:14px;background:var(--red);padding:6px 16px;border-radius:4px;font:400 15px 'Saira Stencil One'}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+#login{max-width:420px;margin:40px auto;padding:0 16px;text-align:center}
+#login .box{border:4px solid var(--red);background:var(--card);padding:26px;box-shadow:8px 8px 0 var(--red)}
+input,select,textarea{width:100%;background:#000;color:#fff;border:3px solid var(--line);border-radius:4px;padding:13px 14px;font:700 18px 'Barlow Condensed',sans-serif;letter-spacing:.04em}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(225,10,45,.3)}
+input[type=color]{padding:3px;height:50px}input[type=checkbox]{width:26px;height:26px;accent-color:var(--red)}
+button{font:400 17px 'Saira Stencil One',Impact,sans-serif;letter-spacing:.06em;border:0;border-radius:4px;padding:13px 20px;background:var(--red);color:#fff;cursor:pointer;box-shadow:4px 4px 0 #fff;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #fff}button:active{transform:none;box-shadow:2px 2px 0 #fff}
+button.ghost{background:#000;border:3px solid var(--line);box-shadow:none;color:var(--mute);padding:10px 14px;font-size:14px}button.ghost:hover{border-color:var(--red);color:#fff;transform:none;box-shadow:none}
+#err{color:#ff6b7f;min-height:24px;margin:12px 0 0}
+.sec{margin:34px 0;background:var(--card);border:3px solid var(--line);border-left:12px solid var(--red);padding:22px;position:relative}
+.sec h2{font-size:clamp(24px,6vw,36px);margin-bottom:6px}.sec .h{color:var(--mute);margin:0 0 18px}
+.g2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+label{display:block;margin-bottom:6px;color:var(--mute);font-size:15px}
+.big{font:400 40px 'Saira Stencil One';text-align:center}
+.tw{border-top:6px solid #9146ff}.tk{border-top:6px solid #25f4ee;box-shadow:inset 0 -6px 0 #fe2c55}
+.fbox{background:#000;padding:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 140px}.row>button{flex:0 0 auto}
+.item{display:grid;gap:10px;grid-template-columns:70px repeat(auto-fit,minmax(120px,1fr)) auto;align-items:end;background:#000;border:3px solid var(--line);padding:12px;margin-bottom:12px}
+.pv{width:70px;height:70px;display:grid;place-items:center;background:#1a1a1a;font-size:46px;border-radius:4px;overflow:hidden}.pv img{width:100%;height:100%;object-fit:contain}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.chip{background:#9146ff;padding:8px 6px 8px 14px;border-radius:99px;display:flex;gap:8px;align-items:center;font-size:18px}
+.chip b{cursor:pointer;background:#000;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:15px}
+.logos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.lg{background:#000;border:3px dashed var(--line);padding:16px;text-align:center}
+.lg .pic{width:120px;height:120px;border-radius:50%;margin:0 auto 12px;background:#1a1a1a center/cover;border:4px solid var(--red)}
+.lg h3{font-size:19px;margin-bottom:4px}.lg p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.lg input{display:none}.lg label.up{display:block;background:var(--red);padding:12px;border-radius:4px;font:400 15px 'Saira Stencil One';color:#fff;cursor:pointer;margin:0 0 8px}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#000;border-top:6px solid var(--red);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+#bar span{font-size:17px}#bar.dirty span{color:#ffd24a}#bar button{font-size:21px;padding:14px 30px}
+.hide{display:none!important}
+@media(prefers-reduced-motion:no-preference){.top h1{animation:wob 5s ease-in-out infinite}@keyframes wob{50%{transform:rotate(1.2deg) scale(1.02)}}}
+</style></head><body>
+<div class="hz"></div>
+<div class="top"><h1>KREW HQ</h1><p>Admin only. Change the site from here.</p><div class="who hide" id="who"></div></div>
+<div class="hz"></div>
+
+<div id="login"><div class="box">
+ <h2 style="font-size:28px;margin-bottom:16px">Enter password</h2>
+ <input id="pw" type="password" autocomplete="current-password" placeholder="Admin password">
+ <button id="go" style="width:100%;margin-top:16px">Unlock</button>
+ <div id="err" role="alert"></div>
+</div></div>
+
+<div class="wrap hide" id="app">
+
+<div class="sec"><h2>Banner</h2><p class="h">A message across the very top of the main page.</p>
+ <div class="row" style="margin-bottom:14px"><div style="flex:0 0 auto"><input type="checkbox" id="bOn" aria-label="Show banner"></div><label for="bOn" style="margin:0;color:#fff">Show the banner</label></div>
+ <div class="row"><div style="flex:3 1 260px"><label for="bText">Banner text</label><input id="bText" maxlength="160" placeholder="LIVE TONIGHT 8PM. COME HANG."></div><div style="flex:0 0 90px"><label for="bCol">Color</label><input id="bCol" type="color" value="#c8102e"></div></div>
+</div>
+
+<div class="sec"><h2>Followers</h2><p class="h">Type the numbers by hand. Leave blank to show a dash.</p>
+ <div class="g2">
+  <div class="fbox tw"><label for="twF">Twitch followers</label><input id="twF" class="big" inputmode="numeric" placeholder="0"></div>
+  <div class="fbox tk"><label for="tkF">TikTok followers</label><input id="tkF" class="big" inputmode="numeric" placeholder="0"></div>
+ </div>
+</div>
+
+<div class="sec"><h2>Screen decorations</h2><p class="h">Emoji or pictures that sit on the home screen. Up to 20.</p>
+ <div id="decs"></div>
+ <div class="row"><button id="addEmoji">+ Add emoji</button><button id="addImg" class="ghost">+ Add picture</button><input id="decFile" type="file" accept="image/*" class="hide"></div>
+</div>
+
+<div class="sec"><h2>Streamer friends</h2><p class="h">Donnie's picks. Each Twitch username becomes a card in Friends.</p>
+ <div class="row"><input id="fIn" placeholder="twitch username" autocapitalize="none" style="flex:3 1 220px"><button id="fAdd">Add</button></div>
+ <div class="chips" id="chips"></div>
+</div>
+
+<div class="sec"><h2>Logos</h2><p class="h">Three spots, each changes on its own. Pictures are resized for you.</p>
+ <div class="logos" id="logos"></div>
+</div>
+
+<div style="text-align:center;margin-bottom:30px"><button class="ghost" id="out">Log out</button></div>
+</div>
+
+<div id="bar" class="hide"><span id="st">All saved</span><button id="pub">PUBLISH CHANGES</button></div>
+
+<script src="api.js"></script>
+<script>
+(function(){
+var API=window.DONNIE_API,$=function(i){return document.getElementById(i)},tok=sessionStorage.getItem('tk'),C={},dirty=false;
+function mark(d){dirty=d;$('bar').className=d?'dirty':'';$('st').textContent=d?'Unpublished changes':'All saved'}
+function api(path,opt){opt=opt||{};opt.headers=Object.assign({'content-type':'application/json'},tok?{authorization:'Bearer '+tok}:{},opt.headers);
+ return fetch(API+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j.error||'Error');e.status=r.status;throw e}return j})})}
+function show(){$('login').classList.add('hide');$('app').classList.remove('hide');$('bar').classList.remove('hide');$('who').classList.remove('hide')}
+function load(){return api('/config').then(function(c){C=c||{};C.banner=C.banner||{on:false,text:'',color:'#c8102e'};C.decorations=C.decorations||[];C.friends=C.friends||[];C.logos=C.logos||{};
+ $('bOn').checked=!!C.banner.on;$('bText').value=C.banner.text||'';$('bCol').value=C.banner.color||'#c8102e';
+ $('twF').value=C.twitchFollowers!=null?C.twitchFollowers:'';$('tkF').value=C.tiktokFollowers!=null?C.tiktokFollowers:'';
+ drawDecs();drawChips();drawLogos();mark(false)})}
+function resize(file,max,cb){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/png'))};i.src=r.result};r.readAsDataURL(file)}
+function sel(opts,val,cb){var s=document.createElement('select');opts.forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];if(o[0]===val)e.selected=true;s.appendChild(e)});s.onchange=function(){cb(s.value)};return s}
+function field(lbl,el){var d=document.createElement('div'),l=document.createElement('label');l.textContent=lbl;d.appendChild(l);d.appendChild(el);return d}
+function drawDecs(){var box=$('decs');box.textContent='';
+ if(!C.decorations.length){var p=document.createElement('p');p.className='h';p.textContent='Nothing yet. Add an emoji or a picture.';box.appendChild(p)}
+ C.decorations.forEach(function(d,i){var it=document.createElement('div');it.className='item';
+  var pv=document.createElement('div');pv.className='pv';if(d.type==='image'){var im=document.createElement('img');im.src=d.value;im.alt='';pv.appendChild(im)}else pv.textContent=d.value;it.appendChild(pv);
+  if(d.type!=='image'){var t=document.createElement('input');t.value=d.value;t.maxLength=8;t.oninput=function(){d.value=t.value;pv.textContent=t.value;mark(true)};it.appendChild(field('Emoji',t))}
+  it.appendChild(field('Where',sel([['top-left','Top left'],['top-right','Top right'],['bottom-left','Bottom left'],['bottom-right','Bottom right'],['left-middle','Left side'],['right-middle','Right side'],['float','Random spot']],d.pos,function(v){d.pos=v;mark(true)})));
+  it.appendChild(field('Motion',sel([['bob','Bob'],['spin','Spin'],['pulse','Pulse'],['none','Still']],d.anim,function(v){d.anim=v;mark(true)})));
+  var z=document.createElement('input');z.type='number';z.min=24;z.max=160;z.value=d.size||56;z.oninput=function(){d.size=+z.value;mark(true)};it.appendChild(field('Size',z));
+  var x=document.createElement('button');x.className='ghost';x.textContent='Remove';x.onclick=function(){C.decorations.splice(i,1);drawDecs();mark(true)};it.appendChild(x);box.appendChild(it)})}
+function drawChips(){var b=$('chips');b.textContent='';C.friends.forEach(function(u,i){var c=document.createElement('span');c.className='chip';c.appendChild(document.createTextNode(u));var x=document.createElement('b');x.textContent='×';x.setAttribute('role','button');x.setAttribute('aria-label','Remove '+u);x.onclick=function(){C.friends.splice(i,1);drawChips();mark(true)};c.appendChild(x);b.appendChild(c)})}
+var SPOTS=[['nav','Top bar logo','The small round logo next to "Donnie" in the menu.',256],['hero','Big home logo','The glowing logo in the middle of the home screen.',512],['favicon','Browser tab icon','The tiny icon on the browser tab.',128]];
+function drawLogos(){var box=$('logos');box.textContent='';SPOTS.forEach(function(s){var k=s[0],d=document.createElement('div');d.className='lg';
+ var pic=document.createElement('div');pic.className='pic';pic.style.backgroundImage="url('"+(C.logos[k]||'')+"')";
+ var h=document.createElement('h3');h.textContent=s[1];var p=document.createElement('p');p.textContent=s[2];
+ var id='lf-'+k,l=document.createElement('label');l.className='up';l.htmlFor=id;l.textContent='Choose picture';
+ var f=document.createElement('input');f.type='file';f.id=id;f.accept='image/*';f.onchange=function(){if(f.files[0])resize(f.files[0],s[3],function(u){C.logos[k]=u;drawLogos();mark(true)})};
+ var r=document.createElement('button');r.className='ghost';r.textContent='Back to original';r.onclick=function(){C.logos[k]='';drawLogos();mark(true)};
+ [pic,h,p,f,l,r].forEach(function(e){d.appendChild(e)});box.appendChild(d)})}
+$('addEmoji').onclick=function(){C.decorations.push({type:'emoji',value:'🔥',pos:'top-right',size:56,anim:'bob'});drawDecs();mark(true)};
+$('addImg').onclick=function(){$('decFile').click()};
+$('decFile').onchange=function(){var f=this.files[0];this.value='';if(f)resize(f,256,function(u){C.decorations.push({type:'image',value:u,pos:'top-left',size:70,anim:'bob'});drawDecs();mark(true)})};
+function addF(){var u=$('fIn').value.replace(/^@/,'').trim().toLowerCase();if(!/^[a-z0-9_]{3,25}$/.test(u)){$('fIn').style.borderColor='#e10a2d';return}$('fIn').style.borderColor='';if(C.friends.indexOf(u)<0)C.friends.push(u);$('fIn').value='';drawChips();mark(true)}
+$('fAdd').onclick=addF;$('fIn').onkeydown=function(e){if(e.key==='Enter')addF()};
+['bOn','bText','bCol','twF','tkF'].forEach(function(i){$(i).oninput=$(i).onchange=function(){mark(true)}});
+$('pub').onclick=function(){var b=$('pub');b.disabled=true;$('st').textContent='Publishing…';
+ var n=function(v){v=String(v).replace(/[^0-9]/g,'');return v===''?null:+v};
+ C.banner={on:$('bOn').checked,text:$('bText').value,color:$('bCol').value};C.twitchFollowers=n($('twF').value);C.tiktokFollowers=n($('tkF').value);
+ api('/config',{method:'PUT',body:JSON.stringify(C)}).then(function(o){C=o;mark(false);$('st').textContent='Published! Live in about 30 seconds.'}).catch(function(e){$('st').textContent=e.status===401?'Session ended. Log in again.':'Failed: '+e.message;if(e.status===401)out()}).then(function(){b.disabled=false})};
+function out(){sessionStorage.removeItem('tk');location.reload()}$('out').onclick=out;
+window.onbeforeunload=function(){return dirty?'Unpublished changes':undefined};
+function login(){$('err').textContent='';tok=null;api('/login',{method:'POST',body:JSON.stringify({password:$('pw').value})}).then(function(r){tok=r.token;sessionStorage.setItem('tk',tok);$('who').textContent='Logged in: '+r.who;show();return load()}).catch(function(e){$('err').textContent=e.status===401?'Wrong password.':'Cannot reach the server. Check js/api.js.'})}
+$('go').onclick=login;$('pw').onkeydown=function(e){if(e.key==='Enter')login()};
+if(!API||/YOUR-SUBDOMAIN/.test(API))$('err').textContent='Setup needed: paste your worker URL into js/api.js.';
+else if(tok){show();load().then(function(){$('who').textContent='Logged in'}).catch(function(){out()})}
+})();
+</script></body></html>
