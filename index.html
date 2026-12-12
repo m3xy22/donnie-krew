@@ -266,8 +266,9 @@ section.wrap{padding:72px 20px}
  document.querySelectorAll('.fol .num[data-to]').forEach(function(n){if(!calm){n.textContent='0';count(n)}});
  // live status: show embed only when online, otherwise show offline pill only
  var stage=document.getElementById('stage')||document.getElementById('watch'),pill=document.getElementById('pill'),txt=document.getElementById('pilltxt'),done=false;
- function offline(){if(done)return;done=true;stage.className='stage hold';pill.className='pill';txt.textContent='Offline'}
- function online(){done=true;stage.className='stage on';pill.className='pill live';txt.textContent='Live now'}
+ var lock=null;
+ function offline(){if(lock===true||done)return;done=true;stage.className='stage hold';pill.className='pill';txt.textContent='Offline'}
+ function online(){if(lock===false)return;done=true;stage.className='stage on';pill.className='pill live';txt.textContent='Live now'}
  function ready(){
   try{
    var em=new Twitch.Embed('embed',{width:'100%',height:'100%',channel:'donnieboi4',layout:'video',autoplay:true,muted:true,parent:[location.hostname||'localhost']});
@@ -279,6 +280,14 @@ section.wrap{padding:72px 20px}
   }catch(e){offline()}
  }
  var s=document.createElement('script');s.src='https://embed.twitch.tv/embed/v1.js';s.onload=ready;s.onerror=offline;document.head.appendChild(s);
+ var API='https://donnie-stats.blazedoutdoorstv.workers.dev';
+ fetch(API).then(function(r){return r.json()}).then(function(d){
+  if(!d||d.error)return;
+  lock=!!d.live;
+  if(d.live){online();txt.textContent='Live now \u00b7 '+(d.viewers||0).toLocaleString('en-US')+' watching'+(d.game?' \u00b7 '+d.game:'')}
+  else{done=false;offline()}
+  if(d.discordMembers){var m=document.querySelector('.fol .num[data-to="457"]');if(m){m.dataset.to=d.discordMembers;m.textContent=d.discordMembers.toLocaleString('en-US')}}
+ }).catch(function(){});
  setTimeout(function(){if(!done)offline()},7000);
 })();
 </script>
